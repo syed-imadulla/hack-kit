@@ -148,3 +148,12 @@ A FLOVA-style project ("how do people with irregular income manage money between
 
 **Not tested:** real field interviews, and a Hack Court trial that uses research findings as evidence.
 
+---
+
+# v1.6 — easy mode checks
+
+- `next_step.py` was run on every example project and on 12 constructed cases: no project, full and starter paths, an ideathon on the starter path, profile skips, unmerged teammate work, the demo check before the pitch, finished projects, research with too few interviews, illustrative interviews (not counted), and a finished research project. All pass [V].
+- **Found while testing:** on a research-only project with no phase table, it first suggested `/hack:start` even though research was finished. Fixed: it now uses which files exist, and skips start, decode and pick when research replaced them.
+- `compile.py --only INTERVIEW-SHEET.md` prints a single page without overwriting the source [V].
+- Not tested: `/hack:go` driving a whole real event, and the cost prompt with real usage limits.
+

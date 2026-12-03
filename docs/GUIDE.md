@@ -17,6 +17,14 @@ This is the playbook behind the commands. Read it once before your first event.
 
 ---
 
+## The one command to remember: `/hack:go`
+
+You don't need to learn 21 commands. Type `/hack:go` and Hack Kit works out where you are (starter or full path, research in progress, teammates' work waiting to merge) and runs the right next step. Before anything that costs a trial, it asks: *Quick (7 jurors, about 9 agent runs), Full (12, about 15) or Skip?* Keep typing `/hack:go` until you're done.
+
+`/hack:help` shows the map for your situation only. `/hack:help --all` shows everything.
+
+---
+
 ## First hackathon? Take the starter path
 
 If most of your team is new, choose the **starter path** in `/hack:start` (it's the default for first-timers):
@@ -86,6 +94,8 @@ Use `/hack:research` when there's no problem statement yet (an open theme, a sta
 | 2. Interview | `/hack:research --interview` (once per person) | Talk to people; paste your notes | Sorts them into quotes, past behaviour, observations, opinions and interpretations; asks you to confirm |
 | 3. Synthesise | `/hack:research --synthesise` (after 2+ interviews) | Check the patterns make sense | Findings citing participant IDs, contradictions, segment comparison, problem statements, "is a new product needed?" |
 | 4. Report | `/hack:research --report` | Share it with mentors | A one-minute summary with sample and limits |
+
+**Before you go out:** `/hack:research --sheet` makes a one-page interview sheet with the questions and five note boxes (exact words, what they did, what I saw, what they think, my reading). Print one per interview. Afterwards, paste the sheet's notes, a transcript or voice-note text into `--interview`.
 
 **How much is enough?** At a 24-hour hackathon, 3–5 short interviews in about an hour. Outside hackathons, 5 or more per segment. With 2 per segment you can compare, but every finding stays weak or moderate.
 

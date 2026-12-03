@@ -31,6 +31,7 @@ In this file and in the commands, `<plugin>` means that root.
 | Plan checker | `<plugin>/scripts/plan_check.py` |
 | Project linter | `<plugin>/scripts/lint_project.py` |
 | Research checker | `<plugin>/scripts/research_check.py` |
+| Next-step finder (`/hack:go`) | `<plugin>/scripts/next_step.py` |
 | PDF compiler | `<plugin>/scripts/compile.py` |
 
 ---
@@ -40,7 +41,7 @@ In this file and in the commands, `<plugin>` means that root.
 - All work is saved in a `.hackathon/` folder in the current project. Never keep an important decision only in chat.
 - **Before** a command: read `.hackathon/STATE.md` and only the files listed under "Reads". Don't load everything.
 - **Summary first:** for each file you only need for context, read the title and `> Summary:` line plus the sections you actually use. Read a whole file only when you are rewriting it. Trials get only their evidence pack, never whole files.
-- **After** a command: update `STATE.md`: the phase table, the decisions log (including what was rejected and why), pending items, "Last updated" and the next command.
+- **After** a command: update `STATE.md`: the phase table, the decisions log (including what was rejected and why), pending items, "Last updated" and the next command. End every command's Finish with its "Next →" line plus: *"or just type `/hack:go`"*. Teams shouldn't have to remember command names.
 - Never delete a team's content. When a file is replaced by a new version, move the old one to `.hackathon/history/<NAME>-v<n>.md` first.
 - If `.hackathon/` doesn't exist and the command isn't `/hack:start`, `/hack:help` or `/hack:court`, say so and offer to run `/hack:start`.
 - Each output file comes from the template with the same name (for example, `CORE.md` comes from `templates/core.md`).
@@ -65,8 +66,10 @@ In this file and in the commands, `<plugin>` means that root.
 | 13 | `/hack:pitch` | everything | `PITCH.md` | pitch |
 | 14 | `/hack:ship` | everything | `SUMMARY.md`, `FINAL.md/.html/.pdf` | summary |
 | any | `/hack:research` | BRIEF, STATEMENTS, PICK | `RESEARCH.md`, `PARTICIPANTS.md` | research, participants |
+| any | `/hack:research --sheet` | RESEARCH | `INTERVIEW-SHEET.md` (+ printable HTML) | interview-sheet |
 | any | `/hack:research --interview` | RESEARCH, PARTICIPANTS | `interviews/P00n.md`, `PARTICIPANTS.md` | interview |
 | any | `/hack:research --synthesise` | RESEARCH, PARTICIPANTS, interviews | `RESEARCH.md`, then `USERS.md`, `ASSUMPTIONS.md`, `EVIDENCE.md` | research |
+| any | `/hack:go` | STATE (via `scripts/next_step.py`) | whatever the next step writes | — |
 | any | `/hack:assumptions` | ASSUMPTIONS, EVIDENCE | `ASSUMPTIONS.md` | assumptions |
 | any | `/hack:court <thing>` | as needed | `court/<case>/` | verdict |
 | any | `/hack:status`, `/hack:help` | STATE | — | — |

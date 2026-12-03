@@ -7,10 +7,10 @@
 A plugin for Claude Code, ChatGPT and Antigravity that takes your team from *"here are the problem statements"*, or from no statement at all with **real field research**, to a **tested idea, an MVP plan, a pitch and one final PDF**. It tells you honestly where the idea is weak before the judges do.
 
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](https://docs.claude.com/en/docs/claude-code/plugins)
-[![Version](https://img.shields.io/badge/version-1.5.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.6.0-blue)](CHANGELOG.md)
 [![Checks](https://github.com/syed-imadulla/hack-kit/actions/workflows/check.yml/badge.svg)](https://github.com/syed-imadulla/hack-kit/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Commands](https://img.shields.io/badge/commands-20-orange)](#-commands)
+[![Commands](https://img.shields.io/badge/commands-21-orange)](#-commands)
 [![Works in](https://img.shields.io/badge/works%20in-Claude%20·%20ChatGPT%20·%20Antigravity-6E56CF)](#-use-it-in-chatgpt-antigravity-or-the-claude-app)
 
 ### 🌐 [See it in action → syed-imadulla.github.io/hack-kit](https://syed-imadulla.github.io/hack-kit/)
@@ -93,7 +93,15 @@ Why (6 of 7): the main assumption was never tested with real operators.
 /hack:help
 ```
 
-Then, at the hackathon, run `/hack:start` and follow the "Next →" line each command gives you. No problem statement yet? Start with `/hack:research`.
+### 👉 The only command you need to remember
+
+```
+/hack:go
+```
+
+It works out where you are and runs the right next step: the brief, the problem, the idea, the plan, the pitch. It asks before anything that costs a trial (*"about 9 agent runs: Quick, Full or Skip?"*). Keep typing `/hack:go` until you're done.
+
+Prefer to see the map? `/hack:help` asks one question (*first hackathon? no problem statement yet? already built something?*) and shows only the 4–5 commands for your situation.
 
 Updating? `/plugin marketplace update hack-kit`. Old projects upgrade automatically ([MIGRATION.md](MIGRATION.md)).
 
@@ -126,7 +134,8 @@ For open themes, startup ideas or any project outside a hackathon, `/hack:resear
 | Mode | What it does |
 |---|---|
 | `/hack:research` | Objective (with no product in it), research questions, 2–3 segments, hypotheses, consent script, a non-leading interview guide |
-| `--interview` | Turns your notes into one record per participant (IDs only), keeping **quotes, past behaviour, observations, opinions and interpretations** apart. The AI never fills in what someone said |
+| `--sheet` | A printable one-page interview sheet, so your notes come back already sorted |
+| `--interview` | Turns your notes, a transcript or voice-note text into one record per participant (IDs only), keeping **quotes, past behaviour, observations, opinions and interpretations** apart. The AI never fills in what someone said |
 | `--synthesise` | Findings that cite participants, contradictions kept, segments compared on the same criteria, problem statements, and an honest **"is a new product needed?"** |
 | `--report` | A one-minute summary with sample size, recruitment and limits |
 
@@ -194,11 +203,12 @@ flowchart LR
 ### Anytime
 | Command | What it does |
 |---|---|
+| `/hack:go` 👉 | **Does the right next step**, every time. The only command you need to remember |
 | `/hack:research` 🔬 | Discover the problem first: plan interviews, record what people actually said and did, compare segments, write evidence-backed problem statements |
 | `/hack:assumptions` | What you believe but haven't proven, ranked by a kill test |
 | `/hack:court <thing>` ⚖️ | Put anything on trial: an idea, a feature, a fix, a pitch |
 | `/hack:status` | Where you are, what's next, time to each freeze. `--merge`: combine teammates' work. `--path`: switch path |
-| `/hack:help` | Command map and quick start |
+| `/hack:help` | One question about where you are, then only your 4–5 commands (`--all` for the full map) |
 | `/hack:retro` | After the event: planned vs built vs shown, and lessons backed by your own files |
 
 **Flags:** `--quick` on any command for a faster version (7 jurors, fewer ideas). Your event profile also sets the depth automatically: a 12-hour ideathon gets quick juries and fewer questions; a 48-hour SIH final gets full juries and deeper research.

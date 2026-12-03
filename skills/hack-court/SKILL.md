@@ -24,7 +24,15 @@ Read `${CLAUDE_PLUGIN_ROOT}/skills/hack-court/jurors.json` (jurors, domain seats
 | Full | 12 | 5 | default |
 | Quick | 7 (the `"quick": true` seats, always including the sceptic) | 3 | `--quick`, quick mode in STATE.md, or low time or usage |
 
-Before starting, tell the user the cost: about 15 subagent calls for a full trial, about 10 for a quick one.
+### Ask before every trial (cost prompt)
+Before launching any subagent, ask one question (AskUserQuestion), unless the team already chose in this step (for example through `/hack:go`):
+
+**"This runs a Hack Court trial: about <n> agent runs. How?"**
+- **Quick: 7 jurors, about 9 runs** (put first and mark it recommended when the profile's mode is quick, time is short, or the team is on the starter path)
+- **Full: 12 jurors, about 15 runs** (put first and mark it recommended otherwise)
+- **Skip the trial for now:** continue the step without a verdict, write "trial skipped" in its output and STATE.md, and mark the decision `[?]`
+
+If AskUserQuestion isn't available, ask the same thing in one line with numbered options. Never start a trial the team hasn't agreed to.
 
 ---
 

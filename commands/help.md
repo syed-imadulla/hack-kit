@@ -1,14 +1,75 @@
 ---
-description: "Show all Hack Kit commands, the order to run them, and a quick start for your first hackathon"
-argument-hint: ""
+description: "Show only the Hack Kit commands you need: one question about where you are, then your 4–5 steps (use --all for the full map)"
+argument-hint: "[--all]"
 ---
 
 # /hack:help — How to use Hack Kit
 
-Show this, then add one line with the next command based on `.hackathon/STATE.md` if the file exists:
+## If a project already exists
+If `.hackathon/STATE.md` exists and the arguments aren't `--all`, don't ask anything. Run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/next_step.py" .hackathon` and show:
 
 ```
 HACK KIT  ·  Think deeper. Challenge harder. Build smarter.
+
+ You are here:  <last done phase>   ·   path: <starter | full>
+ Next →  <command>: <reason>
+
+ Easiest way:  just type /hack:go. It runs the right next step every time.
+```
+Then show the **path for this project** (the matching block below), with done steps ticked ✅.
+
+## If there's no project yet
+Ask one question (AskUserQuestion): **"Where are you right now?"**
+- **We have problem statements, first hackathon** (recommended for first-timers)
+- **We have problem statements, experienced team**
+- **No problem statement yet** (open theme, startup idea, project outside a hackathon)
+- **We've already built something**
+
+Then show only that block, and end with: **"Easiest way: type `/hack:go`. It runs the right next step every time."**
+
+### Block A: first hackathon (starter path)
+```
+ 1  /hack:start    event profile + brief                     (before statements)
+ 2  /hack:pick     decodes every statement, picks one         (one quick trial)
+ 3  /hack:ideate   users, 3 directions, who already does it
+ 4  /hack:plan     assumptions, stress check, LOCK, build plan
+ 5  /hack:pitch    deck + judge Q&A  (then --drill to practise)
+    optional: /hack:ship for the PDF
+```
+
+### Block B: experienced team (full path)
+```
+ FIND     /hack:start → /hack:decode → /hack:pick ⚖️
+ SHAPE    /hack:users → /hack:ideate 💡 → /hack:validate + /hack:compete (in parallel)
+          → /hack:stress → /hack:improve ↺ → /hack:lock 🔒      (about 1.5 h at a 24 h event)
+ BUILD    /hack:plan → /hack:verify ⚖️ → build → /hack:verify --demo
+          → /hack:pitch → /hack:pitch --drill → /hack:ship
+```
+
+### Block C: no problem statement yet (research first)
+```
+ 1  /hack:research                plan: objective, groups, interview guide
+    /hack:research --sheet        printable interview sheet
+ 2  /hack:research --interview    once per person you talk to
+ 3  /hack:research --synthesise   patterns, contradictions, problem statements
+ 4  /hack:research --report       one-minute summary
+ 5  /hack:ideate                  then continue: validate → stress → lock → plan
+```
+
+### Block D: already built something
+```
+ 1  /hack:start            if there's no project yet (2 minutes)
+ 2  /hack:verify --demo    Demo Day Court: planned → built → tested → shown
+ 3  /hack:pitch            deck + Q&A, honest about what's mocked
+ 4  /hack:pitch --drill    practise with simulated judges
+ 5  /hack:ship             one PDF
+```
+
+## `/hack:help --all`: the full map
+```
+HACK KIT  ·  Think deeper. Challenge harder. Build smarter.
+
+ EASIEST   /hack:go   does the right next step every time
 
  FIRST HACKATHON?  Starter path, 5 commands:
    /hack:start → /hack:pick → /hack:ideate → /hack:plan → /hack:pitch
@@ -26,9 +87,9 @@ HACK KIT  ·  Think deeper. Challenge harder. Build smarter.
                      9 /hack:improve ↺
                     10 /hack:lock  🔒
 
- ANYTIME   /hack:research 🔬 · /hack:assumptions · /hack:court <thing> ⚖️ · /hack:status ·
-           /hack:help · /hack:retro
- RESEARCH  /hack:research → --interview → --synthesise → --report
+ ANYTIME   /hack:go · /hack:research 🔬 · /hack:assumptions · /hack:court <thing> ⚖️ ·
+           /hack:status · /hack:help · /hack:retro
+ RESEARCH  /hack:research → --sheet → --interview → --synthesise → --report
            (no problem statements yet, or you need real user discovery)
  FLAGS     --quick   faster: 7 jurors, fewer ideas, 1 improve round
            /hack:verify --demo   Demo Day Court on what you built
@@ -39,23 +100,7 @@ HACK KIT  ·  Think deeper. Challenge harder. Build smarter.
            path; every command reads it from STATE.md
 
  💡 = explore different solution directions     ↺ = improve loop after any trial
- ⚖️ = Hack Court: PASS · REVISE · FAIL · INCONCLUSIVE
+ ⚖️ = Hack Court: PASS · REVISE · FAIL · INCONCLUSIVE (you're asked before each trial)
  🔒 = protects problem, user, journey and motto; details can still improve
  Labels: [V] verified · [T] team-provided · [AI] AI inference · [?] unknown
 ```
-
-If STATE.md says the path is **starter**, show this quick start:
-1. Before the statements are out: `/hack:start` (pick the starter path).
-2. When they're out: `/hack:pick`. It decodes the statements, then picks the problem with one quick trial.
-3. `/hack:ideate`: who the users are, 3 directions, who already does it, then the team picks.
-4. `/hack:plan`: the riskiest assumptions, a quick stress check, lock the idea, then the build plan.
-5. Build, then `/hack:pitch` (and `/hack:pitch --drill` to practise). `/hack:ship` makes the PDF.
-
-Otherwise, show the full quick start:
-1. Before the statements are out: run `/hack:start` and fill in the brief.
-2. When they're out: `/hack:decode` → `/hack:pick` (choose the problem).
-3. `/hack:users` → `/hack:ideate` (choose the idea).
-4. Split the team: one person on `/hack:validate`, one on `/hack:compete`, one testing the riskiest assumption with real people.
-5. `/hack:stress` → `/hack:improve` → `/hack:lock`, at about 1.5 h for a 24 h event.
-6. `/hack:plan` → `/hack:verify` → build → `/hack:verify --demo` → `/hack:pitch` → `/hack:pitch --drill` → `/hack:ship`.
-7. Post-hackathon: `/hack:retro` (extract lessons, analyze execution vs goals, and set top 3 improvements).

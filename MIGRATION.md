@@ -76,3 +76,9 @@ Nothing breaks. Research mode is optional and only creates files when you use it
 - Existing `ASSUMPTIONS.md` files keep working; "partly supported" is a new status you can start using.
 - To add research to an existing project: run `/hack:research`. If you already talked to people, record each conversation with `/hack:research --interview`, then `--synthesise`.
 
+---
+
+# Moving to v1.6 (easy mode)
+
+Nothing breaks. Existing projects can use `/hack:go` straight away; it reads your current `STATE.md`.
+

@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PHASES = ["start", "decode", "pick", "users", "ideate", "validate", "compete", "stress",
           "improve", "lock", "plan", "verify", "pitch", "ship"]
-ANYTIME = ["assumptions", "court", "status", "help", "retro", "research"]
+ANYTIME = ["assumptions", "court", "status", "help", "retro", "research", "go"]
 STANDARD = ["## Before you start", "## Goal", "## Steps", "## Output", "## Finish"]
 
 failures = []
@@ -118,11 +118,19 @@ def check_jurors():
 def check_tally():
     print("Scripts and tests")
     for name in ("test_tally.py", "test_profile.py", "test_plan_check.py", "test_merge.py", "test_retro.py",
-                 "test_research_check.py"):
+                 "test_research_check.py", "test_next_step.py"):
         r = subprocess.run([sys.executable, str(ROOT / "tests" / name)], capture_output=True, text=True)
         ok(r.returncode == 0, f"tests/{name} passes")
         if r.returncode:
             print(r.stdout + r.stderr)
+    # Ease of use (v1.6)
+    go = read("commands/go.md")
+    ok("next_step.py" in go and "agent runs" in go, "/hack:go uses next_step.py and asks before trials")
+    ok("--all" in read("commands/help.md") and "Where are you right now?" in read("commands/help.md"),
+       "/hack:help asks one question and keeps --all for the full map")
+    ok("Ask before every trial" in read("skills/hack-court/SKILL.md"), "Hack Court asks the cost question before every trial")
+    ok("--sheet" in read("commands/research.md") and "transcript" in read("commands/research.md"),
+       "research has a printable interview sheet and accepts transcripts")
     # Research mode (v1.5)
     rs = read("commands/research.md")
     ok(all(m in rs for m in ("--interview", "--synthesise", "--report")), "research command documents its 4 modes")

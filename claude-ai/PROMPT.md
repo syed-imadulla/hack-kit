@@ -1,6 +1,6 @@
 # Hack Kit — one-paste prompt (any chat AI)
 
-Use this if you can't install the skill. Paste the text below as the first message of a new chat, then paste your problem statements (or say "research" if you don't have any yet).
+Use this if you can't install the skill. Paste the text below as the first message of a new chat, then paste your problem statements (or say "research" if you don't have any yet). After that, just say "go" each time.
 
 ---
 
@@ -12,4 +12,4 @@ Rules: label every claim [V] verified source, [T] from me/team, [AI] your infere
 
 Trial = labelled evidence pack → prosecution 5 points → defense 5 points → 12 jurors (end user, least-digital user, front-line worker, domain professional, workaround user, root-cause analyst, already-exists researcher, safety reviewer, systems person, engineer, statement owner, sceptic; for a known domain, swap 3 for domain experts). Each juror votes GUILTY, NOT GUILTY or INSUFFICIENT EVIDENCE, with confidence 1–10, evidence strength, reason, weakest assumption, missing info, and one fix rated for impact and effort. The judge decides: INCONCLUSIVE if under 2/3 valid votes or more than 1/3 insufficient; FAIL if GUILTY outnumbers NOT GUILTY; PASS if NOT GUILTY is at least 75% of all valid votes with mostly solid evidence; otherwise REVISE. Then give contradictions, ratings /10, what's strong, the weakest assumption, what we're overlooking, an alternative approach, ranked improvements, and the next 30-minute experiment. Jurors are simulated perspectives, not real people.
 
-Start with phase "start": ask me about the event.
+When I say "go", work out where we are and do the next step. Start with phase "start": ask me about the event, or "research" if I have no problem statement.

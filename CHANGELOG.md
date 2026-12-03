@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.6.0 — 2026-12-03 · "Easy mode"
+Hack Kit is now much easier to use: one command to remember, help that fits your situation, a clear cost question before trials, and easier field interviews.
+
+### Added
+- **`/hack:go`: the only command you need to remember.** It works out the next step and runs it, following that command's own instructions in full. It checks, in order:
+  - teammates' unmerged work;
+  - research in progress;
+  - the next phase on your profile's path (starter or full, with skipped and folded phases left out);
+  - then the demo check and retro.
+
+  The decision comes from a new tested script, `scripts/next_step.py` (12 tests), not from guesswork. It also falls back on which files exist when a project has no phase table.
+- **A cost question before every trial**, in the Hack Court rules: *"about N agent runs: Quick (7 jurors), Full (12) or Skip for now?"* Quick is recommended on the starter path, in quick mode or when time is short. No trial starts without the team agreeing.
+- **`/hack:research --sheet`:** a printable one-page interview sheet with the consent script, the questions and their follow-ups, and five note boxes that match the interview record. There's a new `templates/interview-sheet.md`, and `compile.py --only FILE.md` prints any single file to HTML or PDF without touching the source.
+- **`/hack:research --interview` accepts transcripts and voice-note text,** in any language. Quotes are kept word for word (originals plus a translation), unclear parts are marked `[unclear]`, and topics not covered are marked "not asked". Nothing is filled in.
+
+### Changed
+- **`/hack:help` asks one question** (first hackathon? experienced team? no problem statement yet? already built something?) and shows only those 4–5 commands. Inside a project, it shows where you are and the next step. `--all` shows the full map.
+- Every command's Finish ends with "or just type `/hack:go`". The README, website, guide, app skill, portable package and copy-paste prompt all lead with `/hack:go` ("hack go" or "go" outside Claude Code).
+
 ## 1.5.0 — 2026-12-03 · "Research first"
 Hack Kit can now help a team **discover** a real problem through field research before anyone proposes a solution, inside or outside a hackathon. Shaped by a review based on FLOVA's user research.
 

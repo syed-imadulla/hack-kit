@@ -70,7 +70,7 @@ Recommend one with 3 reasons. Then the **captain decides** (AskUserQuestion, wit
 - No web research unless the team asks; mark gaps `[?]`.
 - Write it to `STATEMENTS.md` under `## Short decode (starter path)`.
 
-Then run steps 1–6 as normal with the profile's settings: one trial with a quick jury of 7. Tell the team the cost first (about 9 agent runs).
+Then run steps 1–6 as normal with the profile's settings: one trial with a quick jury of 7. Ask the cost question from the Hack Court skill first, with Quick recommended.
 
 ## Output
 - `.hackathon/PICK.md`: scores and weights, red flags, links to each trial in `court/`, the final pick and why, the rejected statements and why, and the assumptions to carry forward.

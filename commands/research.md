@@ -1,6 +1,6 @@
 ---
 description: "Anytime · Research first: discover the real problem before choosing a solution. Plan field interviews, record what participants actually said and did, compare segments, and turn evidence into problem statements"
-argument-hint: "[--interview [P00n]] [--synthesise] [--report]"
+argument-hint: "[--sheet] [--interview [P00n]] [--synthesise] [--report]"
 ---
 
 # /hack:research — Discover the problem first
@@ -12,7 +12,7 @@ Arguments: $ARGUMENTS
 ## Before you start
 Load the `hack-kit` skill rules, especially **Research integrity**. Read `.hackathon/STATE.md`, `BRIEF.md`, and if they exist `STATEMENTS.md`, `PICK.md`, `RESEARCH.md` and `PARTICIPANTS.md`. If `.hackathon/` doesn't exist, create it and a minimal `STATE.md` from `${CLAUDE_PLUGIN_ROOT}/templates/state.md`: research mode works outside hackathons too.
 
-Pick the mode from the arguments: no flag → **plan**; `--interview` → **record an interview**; `--synthesise` → **find patterns and problems**; `--report` → **write the report**. If `RESEARCH.md` already has a plan and no flag was given, show the progress (interviews done per segment) and suggest the next mode.
+Pick the mode from the arguments: no flag → **plan**; `--sheet` → **printable interview sheet**; `--interview` → **record an interview**; `--synthesise` → **find patterns and problems**; `--report` → **write the report**. If `RESEARCH.md` already has a plan and no flag was given, show the progress (interviews done per segment) and suggest the next mode.
 
 ## Goal
 Understand how real people handle a situation today (what they do, how often, what it costs, what they've tried) **before** anyone proposes a product. Research is allowed to conclude that nothing new should be built.
@@ -32,17 +32,29 @@ When to use it: there are no problem statements yet (a theme, an open track, a s
 
 Write `.hackathon/RESEARCH.md` from `templates/research.md` (sections 1–7) and an empty `PARTICIPANTS.md` from `templates/participants.md`. Show the guide and ask: **"Ready to interview?"** (Yes, print the guide · Change something first).
 
+### Mode 1b — Printable interview sheet (`/hack:research --sheet`)
+Make a one-page sheet the interviewer can carry (printed or on a phone), so notes come back already sorted.
+1. Write `.hackathon/INTERVIEW-SHEET.md` from `templates/interview-sheet.md`, filled from the guide in `RESEARCH.md` section 6:
+   - at the top: participant ID box, segment, date, method, and the consent script to read aloud;
+   - the questions in order, each with its follow-ups, and a short "what to listen for" hint;
+   - five labelled note boxes: **Exact words** (in quotes) · **What they did** · **What I saw** · **What they think or would do** · **My reading**;
+   - at the bottom, the "don't ask" list and "no names, numbers or photos of personal data".
+2. If Python is available, also make a printable page: `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/compile.py" .hackathon --only INTERVIEW-SHEET.md --md-only` and tell the team to open the HTML and print it (one copy per interview).
+3. Say: "After each interview, run `/hack:research --interview` and paste the sheet's notes, or a transcript."
+
 ### Mode 2 — Record an interview (`/hack:research --interview [P00n]`)
 The team runs the interview; this mode turns their notes into a clean record. **The AI never invents, completes or "improves" what a participant said.**
 
 1. Ask for the next free ID (or use the one given), the segment, the method (in person, phone, video), the date and a one-line context with **no identifying details**.
-2. Ask the team to paste or type their raw notes. Then sort them, showing the result for confirmation:
+2. Ask the team to paste their notes in any form: the filled interview sheet, typed notes, **a transcript**, or **text from a voice note** (any language; keep quotes in the original language and add a translation in brackets). Then sort them, showing the result for confirmation:
    - **Quotes:** only words the team marks as exact, in quotation marks, unchanged. If unsure, it's a paraphrase and goes under past behaviour.
    - **Past behaviour:** real incidents, frequency, costs, workarounds.
    - **Observations:** what the interviewer saw.
    - **Opinions and future intent:** "I would use…", "I'd pay…", "I like it". Weak evidence.
    - **Interpretations:** the team's reading, kept separate.
 3. If notes contain names, phone numbers, account or ID numbers or exact addresses, remove them and say so.
+   - **Transcripts:** keep quotes word for word from the transcript, but only the lines that matter (usually 2–6). Never stitch two sentences into one quote. Where the transcript is unclear, write `[unclear]`; never guess.
+   - **Gaps:** if something the guide asks about wasn't covered, write "not asked" or "not discussed". Never fill it in.
 4. Ask one question: **"Is this exactly what you heard?"** (Yes, save · Fix something). Never save an unconfirmed record.
 5. Write `.hackathon/interviews/P00n.md` from `templates/interview.md`, add a row to `PARTICIPANTS.md` (Source: field), and update the "Done" count in `RESEARCH.md` section 3.
 6. Suggest 1–2 follow-up questions for the next interview, based on gaps. Don't draw conclusions from one interview.

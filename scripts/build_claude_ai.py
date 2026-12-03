@@ -22,7 +22,7 @@ OUT = SKILL_DIR / "SKILL.md"
 ZIP = ROOT / "docs" / "downloads" / "hack-kit-skill.zip"
 PLUGIN_ZIP = ROOT / "docs" / "downloads" / "hack-kit-plugin.zip"  # ChatGPT, Codex, Antigravity
 PORTABLE_SCRIPTS = ["profile.py", "tally.py", "plan_check.py", "compile.py", "lint_project.py", "merge.py", "retro.py",
-                    "research_check.py"]
+                    "research_check.py", "next_step.py"]
 FIXED_TIME = (2026, 1, 1, 0, 0, 0)  # stable zip timestamps so --check is reproducible
 
 
@@ -99,7 +99,7 @@ This is the one-chat version of the Hack Kit Claude Code plugin. The team types 
 
 **Before running a phase, read its full instructions in `phases/<name>.md`** (for example, `phases/ideate.md`) and follow them. Output templates are in `templates/`, the full trial rules are in `court.md` and `jurors.json`, and event profiles are in `profiles.json` (combine them by hand: length first, then event type, experience, focus and path).
 
-**First hackathon?** Offer the starter path: hack start → hack pick → hack ideate → hack plan → hack pitch. The other phases are folded in as short versions; each phase file's "Starter path" section says how.
+**Easiest way:** the team can just say "hack go" each time; work out the next step (see `phases/go.md`) and run it. **First hackathon?** Offer the starter path: hack start → hack pick → hack ideate → hack plan → hack pitch. The other phases are folded in as short versions; each phase file's "Starter path" section says how.
 
 In the Claude app, `.hackathon/<FILE>.md` means that section of the Idea Pack, or a real file if this session has file tools. Ask questions with the multiple-choice tool if available (at most 4 at a time, 2 in quick mode), otherwise in plain text with numbered options.
 
@@ -273,7 +273,7 @@ PLUGIN_README = """# Hack Kit {version}: portable plugin
 This package works in ChatGPT, Codex and Google Antigravity (and any agent that reads `skills/*/SKILL.md`).
 
 ## ChatGPT
-Plugins → Add → New Plugin → choose `hack-kit-plugin.zip` → Add plugin. Then start a chat and say **"hack start"**.
+Plugins → Add → New Plugin → choose `hack-kit-plugin.zip` → Add plugin. Then start a chat and say **"hack start"**. After that, just say **"hack go"** each time: it does the right next step.
 
 ## Codex
 Unzip into a folder and add it to a marketplace file (`~/.agents/plugins/marketplace.json`), then install it from the Plugins directory.

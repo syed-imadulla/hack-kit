@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Compile a Hack Kit .hackathon/ folder into FINAL.md, FINAL.html and (if possible) FINAL.pdf.
 
-Usage: python3 compile.py [.hackathon] [--md-only] [--brief]
+Usage: python3 compile.py [.hackathon] [--md-only] [--brief] [--only FILE.md]
 
 --brief: a short pack for mentors and judges (SUMMARY, CORE, ASSUMPTIONS, PLAN, VERDICT, PITCH).
+--only FILE.md: make a printable page from one file (for example INTERVIEW-SHEET.md -> INTERVIEW-SHEET.html
+and .pdf). The source file is never overwritten.
 
 PDF is attempted with, in order: pandoc (with a PDF engine), Chromium/Chrome headless,
 Playwright (python). If none works, open FINAL.html in a browser and Print -> Save as PDF.
@@ -151,12 +153,35 @@ def main():
     if "-h" in sys.argv or "--help" in sys.argv:
         print(__doc__.strip())
         sys.exit(0)
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    only = None
+    argv = list(sys.argv[1:])
+    if "--only" in argv:
+        i = argv.index("--only")
+        if i + 1 >= len(argv):
+            sys.exit("--only needs a file name, e.g. --only INTERVIEW-SHEET.md")
+        only = argv[i + 1]
+        del argv[i:i + 2]
+    args = [a for a in argv if not a.startswith("--")]
     md_only = "--md-only" in sys.argv
     brief = "--brief" in sys.argv
     folder = Path(args[0] if args else ".hackathon")
     if not folder.is_dir():
         sys.exit(f"Folder not found: {folder}. Specify a valid path (e.g. 'python3 compile.py examples/test-run-certificates/.hackathon') or run /hack:start first.")
+
+    if only:
+        src = folder / only
+        if not src.exists():
+            sys.exit(f"File not found: {src}")
+        body = md_to_html(src.read_text(encoding="utf-8"))
+        out = folder / f"{src.stem}.html"
+        out.write_text(f"<!DOCTYPE html><html><head><meta charset='utf-8'><title>{html.escape(src.stem)}</title>"
+                       f"<style>{CSS}</style></head><body><div class='section'>{body}</div></body></html>", encoding="utf-8")
+        print(f"Wrote {out}")
+        if not md_only:
+            pdf = folder / f"{src.stem}.pdf"
+            how = try_pdf(out, pdf, src)
+            print(f"Wrote {pdf} (via {how})" if how else f"Open {out.name} in a browser and print it.")
+        return
 
     parts, toc = build_markdown(folder, brief)
     if not parts:
