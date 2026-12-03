@@ -1898,3 +1898,8 @@ footer a:hover { color: var(--cream); }
 #starterPath[aria-pressed="true"] { background: var(--coral); color: var(--cream); border-color: var(--coral); }
 .flow-ctl .btn.starter-btn { width: auto; height: 32px; padding: 0 14px; border-radius: 999px; white-space: nowrap; }
 .flow-ctl { flex-wrap: wrap; row-gap: 8px; }
+
+/* Research section (v1.5) */
+#research .research-proof { margin-top: 36px; align-items: start; }
+#research .research-proof h3 { margin: 0 0 12px; }
+#research .research-proof pre.code { white-space: pre-wrap; word-break: break-word; }

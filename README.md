@@ -4,13 +4,14 @@
 
 ### Think deeper. Challenge harder. Build smarter.
 
-A Claude Code plugin that takes your hackathon team from *"here are the problem statements"* to a **tested idea, an MVP plan, a pitch and one final PDF**, and tells you honestly where the idea is weak before the judges do.
+A plugin for Claude Code, ChatGPT and Antigravity that takes your team from *"here are the problem statements"*, or from no statement at all with **real field research**, to a **tested idea, an MVP plan, a pitch and one final PDF**. It tells you honestly where the idea is weak before the judges do.
 
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](https://docs.claude.com/en/docs/claude-code/plugins)
 [![Version](https://img.shields.io/badge/version-1.5.0-blue)](CHANGELOG.md)
 [![Checks](https://github.com/syed-imadulla/hack-kit/actions/workflows/check.yml/badge.svg)](https://github.com/syed-imadulla/hack-kit/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Commands](https://img.shields.io/badge/commands-20-orange)](#-commands)
+[![Works in](https://img.shields.io/badge/works%20in-Claude%20·%20ChatGPT%20·%20Antigravity-6E56CF)](#-use-it-in-chatgpt-antigravity-or-the-claude-app)
 
 ### 🌐 [See it in action → syed-imadulla.github.io/hack-kit](https://syed-imadulla.github.io/hack-kit/)
 
@@ -25,6 +26,7 @@ In about **90 minutes** at a 24-hour hackathon (45 for a 12-hour one):
 | You end up with | Instead of |
 |---|---|
 | ✅ The problem the **rubric rewards**, chosen with scores and a trial | The one that sounded cool |
+| ✅ No statement yet? A problem found through **real interviews**, with findings that cite participants | An app idea in search of a problem |
 | ✅ An idea picked from **3–6 genuinely different directions** | The first idea, the one every team builds |
 | ✅ A persona, including the **least-digital user** | An imaginary user with a new smartphone |
 | ✅ A list of **what you're assuming**, ranked by "does the idea collapse if this is false?" | Guesses treated as facts |
@@ -91,7 +93,7 @@ Why (6 of 7): the main assumption was never tested with real operators.
 /hack:help
 ```
 
-Then, at the hackathon, run `/hack:start` and follow the "Next →" line each command gives you.
+Then, at the hackathon, run `/hack:start` and follow the "Next →" line each command gives you. No problem statement yet? Start with `/hack:research`.
 
 Updating? `/plugin marketplace update hack-kit`. Old projects upgrade automatically ([MIGRATION.md](MIGRATION.md)).
 
@@ -151,12 +153,13 @@ flowchart LR
     subgraph BUILD["🚀 Build & sell it"]
         P["/hack:plan"] --> J["/hack:verify ⚖️"] --> K["/hack:pitch"] --> L["/hack:ship 📄"]
     end
+    R["/hack:research 🔬<br/>optional: no statement yet"] -.-> D
     C --> D
     H --> P
     J -. REVISE .-> M
 ```
 
-⚖️ Hack Court trial · 💡 different directions · ↺ improve loop · 🔒 idea freeze · 📄 final PDF
+⚖️ Hack Court trial · 💡 different directions · ↺ improve loop · 🔒 idea freeze · 📄 final PDF · 🔬 optional research first
 
 ---
 
@@ -277,6 +280,8 @@ Every release was run end to end, with each juror as a separate AI run, and ever
 - **v1.0:** all 14 phases on a mock hackathon, 48 separate agent runs for the trials, 11 problems found and fixed.
 - **v1.1:** the Demo Day Court and drill on a real prototype, 4 more problems fixed.
 - **v1.2.2:** a real Demo Day Court failed the PDS example's prototype **0–7** and caught 2 bugs that a made-up jury had passed 12–0.
+- **v1.3:** the starter path walked through on a first-timer project; 2 retro bugs fixed.
+- **v1.5:** research mode on an illustrative FLOVA-style project. The integrity checker found **11 errors** in a typical AI-written synthesis (a quote nobody said, "would use" counted as evidence, a problem statement that named a solution), and the run exposed 3 checker gaps, now fixed.
 
 Read the [test report](docs/TEST-RUN.md), or browse the [worked examples](examples/).
 
@@ -316,6 +321,18 @@ Use it to decide what to test and fix, not as proof. Real validation comes from 
 </details>
 
 <details>
+<summary><b>Can I use it outside hackathons?</b></summary>
+
+Yes. `/hack:research` works for startup ideas, college projects or any problem you want to understand first. It plans interviews, records what people actually did, compares user groups, and says honestly whether a new product is needed.
+</details>
+
+<details>
+<summary><b>Does the AI make up interview answers?</b></summary>
+
+No. Interview records are written from your notes and you confirm each one. Quotes must match the interview word for word (`research_check.py` checks this), and made-up practice interviews are labelled `illustrative` and never count as evidence.
+</details>
+
+<details>
 <summary><b>Does it need web access? What about the PDF?</b></summary>
 
 Research works best with web search; without it, claims are labelled `[?]` or `[AI]`. The PDF needs Python 3 plus Chrome, Playwright or pandoc, or you can print `FINAL.html` to PDF.
@@ -327,9 +344,9 @@ More answers, the 17 rules every command follows and the full juror list are in 
 
 ## 📚 Learn more
 
-- [`docs/GUIDE.md`](docs/GUIDE.md): the playbook: timeline, team tips, the 17 rules, jurors, FAQ
+- [`docs/GUIDE.md`](docs/GUIDE.md): the playbook: timeline, team tips, research mode and its 10 integrity rules, the 17 rules, jurors, FAQ
 - [`docs/TEST-RUN.md`](docs/TEST-RUN.md): every test run, with what broke and how it was fixed
-- [`examples/`](examples/): complete projects with real trial records
+- [`examples/`](examples/): complete projects with real trial records, plus an illustrative research project
 - [`CHANGELOG.md`](CHANGELOG.md) · [`MIGRATION.md`](MIGRATION.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md)
 
 ---
@@ -342,4 +359,4 @@ Built by **[Syed Imadulla](https://github.com/syed-imadulla)**, from what I lear
 
 Open source under the **[MIT License](LICENSE)**. Use, copy, modify and share it, including in your own hackathon projects, as long as you keep the copyright notice.
 
-<sub>© 2026 Syed Imadulla · Made for hackers who want to solve real problems.</sub>
+<sub>© 2026 Syed Imadulla · Made for hackers and researchers who want to solve real problems.</sub>

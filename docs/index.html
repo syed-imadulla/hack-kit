@@ -23,6 +23,7 @@
       <a href="#why">Why</a>
       <a href="#flow">The flow</a>
       <a href="#court">The trial</a>
+      <a href="#research">Research</a>
       <a href="#install">Install</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -35,9 +36,9 @@
 <section class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="eyebrow">A Claude plugin &amp; skill for hackathon teams · v1.5.0</span>
+      <span class="eyebrow">For hackathon teams &amp; researchers · Claude · ChatGPT · Antigravity · v1.5.0</span>
       <h1>Think <em>deeper</em>.<br>Challenge <em>harder</em>.<br>Build <em>smarter</em>.</h1>
-      <p class="lead">Nineteen <code>/hack:</code> commands take your team from "here are the statements" to an idea that's been explored, tested, challenged in Hack Court and improved, then to an MVP plan, a checked demo, a pitch and one final PDF, with a retro after the event.</p>
+      <p class="lead">Twenty <code>/hack:</code> commands take your team from "here are the statements" (or from no statement at all, with real field research) to an idea that's been explored, tested, challenged in Hack Court and improved, then to an MVP plan, a checked demo, a pitch and one final PDF.</p>
       <p class="sr-only">Think deeper. Challenge harder. Build smarter.</p>
       <div class="terminal" aria-label="Install commands">
         <button class="copy" data-copy="/plugin marketplace add syed-imadulla/hack-kit&#10;/plugin install hack@hack-kit">copy</button>
@@ -55,7 +56,7 @@
       <div class="orbit"></div><div class="orbit two"></div>
       <div class="ticket t1">/hack:decode</div>
       <div class="ticket t2">⚖️ PASS · 9 of 12</div>
-      <div class="ticket t3">💡 6 directions</div>
+      <div class="ticket t3">🔬 research first</div>
       <div class="tilt" id="heroTilt">
         <div class="cube">
           <div class="face f1"><span class="ico">🔍</span><b>/hack:decode</b><span>understand every statement</span></div>
@@ -182,6 +183,50 @@
   </div>
 </section>
 
+<!-- RESEARCH -->
+<section id="research">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">New in v1.5 · research first</span>
+      <h2>Find the problem <em>before</em> the solution.</h2>
+      <p class="lead">No problem statement yet? A startup idea, an open theme, a project outside hackathons? <code>/hack:research</code> helps you talk to real people and turn what they actually <b>did</b> into evidence, before anyone proposes an app.</p>
+    </div>
+    <div class="grid4">
+      <article class="card reveal tiltable"><span class="n">01</span><h3>Plan</h3><p><code>/hack:research</code> writes an objective with no product in it, research questions, 2–3 user groups, a consent script and a non-leading interview guide.</p></article>
+      <article class="card reveal tiltable"><span class="n">02</span><h3>Interview</h3><p><code>--interview</code> turns your notes into one record per person: quotes, past behaviour, observations, opinions and interpretations kept apart. IDs, never names. <b>The AI never fills in answers.</b></p></article>
+      <article class="card reveal tiltable"><span class="n">03</span><h3>Synthesise</h3><p><code>--synthesise</code> finds patterns that cite participants, keeps contradictions, compares groups on the same criteria and writes problem statements.</p></article>
+      <article class="card reveal tiltable"><span class="n">04</span><h3>Decide honestly</h3><p>Every synthesis answers <b>"is a new product needed?"</b> Research is allowed to say no. <code>--report</code> gives mentors a one-minute summary with its limits.</p></article>
+    </div>
+    <div class="two research-proof">
+      <div class="reveal">
+        <h3>How strong is a finding?</h3>
+        <ul class="list-check">
+          <li><b>Strong:</b> 3+ participants, from what they actually did.</li>
+          <li><b>Moderate:</b> 2+ participants.</li>
+          <li><b>Weak:</b> one participant, or anything people <i>say they would do</i>.</li>
+          <li>"I would use it" is never adoption. AI personas are hypotheses. Quotes are never rewritten.</li>
+          <li>Every summary states the sample size, how people were recruited, and who's missing.</li>
+        </ul>
+        <p class="demo-note">Rules are checked in code by <code>research_check.py</code>, so <code>/hack:status</code> and <code>/hack:lock</code> catch problems automatically.</p>
+      </div>
+      <div class="reveal">
+        <h3>A typical AI first draft, checked</h3>
+<pre class="code"><span class="c"># python3 scripts/research_check.py</span>
+<span class="p">✗</span> F1: the quote "I never know where my money goes."
+  isn't in the Quotes section of P001, P002, P004
+<span class="p">✗</span> F2: rests on stated intent ("would use").
+  Intent is weak evidence, not adoption
+<span class="p">✗</span> F3: generalises ("always") from one participant
+<span class="p">✗</span> PS1: names a solution ("AI"). A problem statement
+  describes who, situation, need and why
+<span class="p">✗</span> Limitations: state the sample size
+<span class="c"># … 11 errors in total. The fixed version: 0.</span></pre>
+        <p class="demo-note">From the <a href="https://github.com/syed-imadulla/hack-kit/tree/main/examples/flova-research-illustrative" rel="noopener noreferrer">illustrative FLOVA-style example</a>. Every participant in it is made up and labelled that way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- INSTALL -->
 <section id="install" class="band">
   <div class="wrap">
@@ -294,11 +339,13 @@
     <div class="reveal">
       <details><summary>Will it pick the idea for us?</summary><p>No. <code>/hack:ideate</code> shows the trade-offs and the captain decides. Every big choice is a question to your team.</p></details>
       <details><summary>Can we trust the verdict?</summary><p>Use it to decide what to test and fix, not as proof. Jurors are simulated perspectives, confidence isn't a probability, and only verified or team-provided evidence counts as real. Real validation comes from the experiments you run.</p></details>
-      <details><summary>How much usage does a trial cost?</summary><p>A full trial uses about 15 subagent calls: 2 lawyers, 12 jurors and any retries. Quick mode (<code>--quick</code>) uses about 10. Each <code>/hack:improve</code> round runs one quick re-trial.</p></details>
-      <details><summary>Does it need web access?</summary><p>The research steps (decode, validate, compete) work best with web search. Without it, Hack Kit still runs, but marks claims <code>UNVERIFIED</code> and tells you what to look up.</p></details>
+      <details><summary>How much usage does a trial cost?</summary><p>A full trial uses about 15 agent runs: 2 lawyers, 12 jurors and any retries. Quick mode (<code>--quick</code>) uses about 9. The starter path runs only one quick trial, and Hack Kit tells you the cost before each one.</p></details>
+      <details><summary>Can I use it outside hackathons?</summary><p>Yes. <code>/hack:research</code> works for startup ideas, college projects or any problem you want to understand first: plan interviews, record what people actually did, compare user groups and write evidence-backed problem statements.</p></details>
+      <details><summary>Does the AI make up interview answers?</summary><p>No. Interview records are written from your notes and you confirm each one. Quotes must match the interview word for word, and made-up practice interviews are labelled <code>illustrative</code> and never count as evidence.</p></details>
+      <details><summary>Does it need web access?</summary><p>The research steps (decode, validate, compete) work best with web search. Without it, Hack Kit still runs, labels those claims <code>[?]</code> or <code>[AI]</code>, and tells you what to look up.</p></details>
       <details><summary>What do I need for the PDF?</summary><p>Python 3, plus Chrome/Chromium, Playwright, or pandoc with a PDF engine. If none of these is available, open <code>FINAL.html</code> and use Print → Save as PDF.</p></details>
       <details><summary>Why no business or market judging?</summary><p>At the idea stage, judges reward a real problem that's clearly solved. If your rubric asks for business points, <code>/hack:pitch</code> covers them.</p></details>
-      <details><summary>Is it free?</summary><p>Yes. It's open source under the MIT License. You need your own Claude access to run it.</p></details>
+      <details><summary>Is it free?</summary><p>Yes. It's open source under the MIT License. You need your own access to Claude, ChatGPT or Antigravity to run it.</p></details>
     </div>
   </div>
 </section>

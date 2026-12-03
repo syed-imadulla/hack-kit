@@ -130,11 +130,12 @@
   ];
   var TREE = [
     ["d", ".hackathon/"], ["f", "├── STATE.md", "phases, decisions, locked items"], ["f", "├── BRIEF.md", "rubric, limits, team"],
-    ["f", "├── STATEMENTS.md", "every statement decoded"], ["f", "├── PICK.md", "chosen problem + trial"], ["f", "├── USERS.md", "persona, motto"],
+    ["f", "├── STATEMENTS.md", "every statement decoded"], ["f", "├── RESEARCH.md", "🔬 findings, segments, problems", true],
+    ["f", "├── PARTICIPANTS.md", "IDs only, no names"], ["d", "├── interviews/", "one record per person"], ["f", "├── PICK.md", "chosen problem + trial"], ["f", "├── USERS.md", "persona, motto"],
     ["f", "├── IDEAS.md", "💡 directions, scores, rejected", true], ["f", "├── ASSUMPTIONS.md", "kill test, status", true],
     ["f", "├── EVIDENCE.md", "labelled evidence, experiments"], ["f", "├── COMPETE.md", "differentiation"], ["f", "├── STRESS.md", "doubts, failure scenarios"],
     ["f", "├── IMPROVE.md", "↺ v1 → v2", true], ["f", "├── CORE.md", "🔒 the locked idea", true], ["f", "├── PLAN.md", "MVP, demo script"],
-    ["f", "├── VERDICT.md", "trial + rubric estimate"], ["f", "├── PITCH.md", "deck + Q&A"],
+    ["f", "├── VERDICT.md", "trial + rubric estimate"], ["f", "├── DEMO.md", "planned → built → tested → shown"], ["f", "├── PITCH.md", "deck + Q&A"],
     ["f", "├── RETRO.md", "post-hackathon learnings", true], ["f", "├── FINAL.pdf", "📄 everything", true],
     ["d", "├── history/", "earlier versions"], ["d", "└── court/", "trials + raw votes"]
   ];
