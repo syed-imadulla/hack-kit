@@ -36,7 +36,7 @@
 <section class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="eyebrow">Hackathon teams &amp; researchers · v1.6.0</span>
+      <span class="eyebrow">Hackathon teams &amp; researchers · v1.7.0</span>
       <h1>Think <em>deeper</em>.<br>Challenge <em>harder</em>.<br>Build <em>smarter</em>.</h1>
       <p class="lead">One command, <code>/hack:go</code>, takes your team from "here are the statements" (or from no statement at all, with real field research) to an idea that's been explored, tested, challenged in Hack Court and improved, then to an MVP plan, a checked demo, a pitch and one final PDF.</p>
       <p class="sr-only">Think deeper. Challenge harder. Build smarter.</p>
@@ -279,17 +279,15 @@
       </div>
 
       <div class="tabpanel" role="tabpanel" id="p-ag" aria-labelledby="tab-ag" hidden>
-        <p class="mt0"><b>For Google Antigravity</b> (IDE, app or CLI). The same package, used as a skill. Antigravity can run the bundled Python scripts for vote counting, plan checks and the PDF.</p>
-        <p><a class="btn rust" href="downloads/hack-kit-plugin.zip" download>⬇ Download hack-kit-plugin.zip</a></p>
-<pre class="code"><button class="copy" data-copy="mkdir -p .agents/skills && unzip -o hack-kit-plugin.zip 'skills/hack-kit/*' -d /tmp/hk && cp -r /tmp/hk/skills/hack-kit .agents/skills/">copy</button><span class="c"># in your project folder: install for this project</span>
-<span class="p">›</span> mkdir -p .agents/skills
-<span class="p">›</span> unzip -o hack-kit-plugin.zip 'skills/hack-kit/*' -d /tmp/hk
-<span class="p">›</span> cp -r /tmp/hk/skills/hack-kit .agents/skills/</pre>
+        <p class="mt0"><b>For Google Antigravity</b> (IDE, app or CLI). One command in your project folder. It asks where to install, copies the skill and tells you what to type next. Needs Node.js and Git.</p>
+<pre class="code"><button class="copy" data-copy="npx github:syed-imadulla/hack-kit">copy</button><span class="c"># in your project folder</span>
+<span class="p">›</span> npx github:syed-imadulla/hack-kit</pre>
         <div class="how">
-          <div class="s"><b>ONE PROJECT</b><p>Put the <code>skills/hack-kit</code> folder in <code>.agents/skills/</code> inside your project.</p></div>
-          <div class="s"><b>EVERY PROJECT</b><p>Put it in <code>~/.gemini/config/skills/</code> instead.</p></div>
-          <div class="s"><b>THEN</b><p>Ask the agent <code>hack start</code>. In the CLI you can also install the unzipped folder with <code>agy plugin install</code>.</p></div>
+          <div class="s"><b>ONE PROJECT</b><p><code>npx github:syed-imadulla/hack-kit antigravity</code> puts it in <code>.agents/skills/</code>.</p></div>
+          <div class="s"><b>EVERY PROJECT</b><p>Add <code>--global</code> to put it in <code>~/.gemini/config/skills/</code>.</p></div>
+          <div class="s"><b>THEN</b><p>Open the folder in Antigravity and type <code>hack start</code>. After that, just say <code>hack go</code>.</p></div>
         </div>
+        <p class="demo-note on-light">No Node.js? <a href="downloads/hack-kit-plugin.zip" download>Download the zip</a> and copy its <code>skills/hack-kit</code> folder into <code>.agents/skills/</code>. Run the same command again later to update.</p>
       </div>
 
       <div class="tabpanel" role="tabpanel" id="p-any" aria-labelledby="tab-any" hidden>

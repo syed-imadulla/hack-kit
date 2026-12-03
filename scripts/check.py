@@ -118,11 +118,18 @@ def check_jurors():
 def check_tally():
     print("Scripts and tests")
     for name in ("test_tally.py", "test_profile.py", "test_plan_check.py", "test_merge.py", "test_retro.py",
-                 "test_research_check.py", "test_next_step.py"):
+                 "test_research_check.py", "test_next_step.py", "test_installer.py"):
         r = subprocess.run([sys.executable, str(ROOT / "tests" / name)], capture_output=True, text=True)
         ok(r.returncode == 0, f"tests/{name} passes")
         if r.returncode:
             print(r.stdout + r.stderr)
+    # npx installer (v1.7)
+    pkg = json.loads(read("package.json"))
+    ok(pkg.get("version") == json.loads(read(".claude-plugin/plugin.json"))["version"], "package.json version matches the plugin")
+    ok(pkg.get("bin", {}).get("hack-kit") == "bin/hack-kit.js" and (ROOT / "bin" / "hack-kit.js").exists(), "npx installer is wired up")
+    ok(set(pkg.get("files", [])) >= {"bin/", "portable/"} and (ROOT / "portable" / "hack-kit" / "SKILL.md").exists(),
+       "npx package ships bin/ and the portable skill")
+    ok("npx github:syed-imadulla/hack-kit" in read("README.md"), "README shows the npx install")
     # Ease of use (v1.6)
     go = read("commands/go.md")
     ok("next_step.py" in go and "agent runs" in go, "/hack:go uses next_step.py and asks before trials")

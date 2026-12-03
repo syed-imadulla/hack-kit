@@ -17,6 +17,18 @@ This is the playbook behind the commands. Read it once before your first event.
 
 ---
 
+## Installing
+
+| You use | Do this |
+|---|---|
+| Claude Code | `/plugin marketplace add syed-imadulla/hack-kit` then `/plugin install hack@hack-kit` |
+| Antigravity | `npx github:syed-imadulla/hack-kit` in your project folder (`antigravity --global` for every project) |
+| ChatGPT | Upload `docs/downloads/hack-kit-plugin.zip` under Plugins → Add → New Plugin |
+| Claude app | Upload `docs/downloads/hack-kit-skill.zip` under Settings → Capabilities → Skills |
+| Any chat AI | Paste `claude-ai/PROMPT.md` |
+
+---
+
 ## The one command to remember: `/hack:go`
 
 You don't need to learn 21 commands. Type `/hack:go` and Hack Kit works out where you are (starter or full path, research in progress, teammates' work waiting to merge) and runs the right next step. Before anything that costs a trial, it asks: *Quick (7 jurors, about 9 agent runs), Full (12, about 15) or Skip?* Keep typing `/hack:go` until you're done.

@@ -82,3 +82,9 @@ Nothing breaks. Research mode is optional and only creates files when you use it
 
 Nothing breaks. Existing projects can use `/hack:go` straight away; it reads your current `STATE.md`.
 
+---
+
+# Moving to v1.7
+
+Nothing breaks. If you copied the Antigravity skill by hand before, run `npx github:syed-imadulla/hack-kit antigravity` (or `--global`) once to replace it with the current version.
+

@@ -21,6 +21,7 @@ SKILL_DIR = ROOT / "claude-ai" / "hack-kit"
 OUT = SKILL_DIR / "SKILL.md"
 ZIP = ROOT / "docs" / "downloads" / "hack-kit-skill.zip"
 PLUGIN_ZIP = ROOT / "docs" / "downloads" / "hack-kit-plugin.zip"  # ChatGPT, Codex, Antigravity
+PORTABLE_DIR = ROOT / "portable" / "hack-kit"  # the same skill, unzipped, for `npx github:syed-imadulla/hack-kit`
 PORTABLE_SCRIPTS = ["profile.py", "tally.py", "plan_check.py", "compile.py", "lint_project.py", "merge.py", "retro.py",
                     "research_check.py", "next_step.py"]
 FIXED_TIME = (2026, 1, 1, 0, 0, 0)  # stable zip timestamps so --check is reproducible
@@ -279,6 +280,7 @@ Plugins → Add → New Plugin → choose `hack-kit-plugin.zip` → Add plugin. 
 Unzip into a folder and add it to a marketplace file (`~/.agents/plugins/marketplace.json`), then install it from the Plugins directory.
 
 ## Antigravity
+- **Easiest:** in your project folder, run `npx github:syed-imadulla/hack-kit` (needs Node.js and Git). Add `antigravity --global` to install for every project.
 - **IDE / App, one project:** copy `skills/hack-kit/` into `<your project>/.agents/skills/hack-kit/`.
 - **IDE / App, every project:** copy `skills/hack-kit/` into `~/.gemini/config/skills/hack-kit/`.
 - **As a plugin:** unzip into `~/.gemini/config/plugins/hack-kit/` (or `.agents/plugins/hack-kit/` in a project).
@@ -315,11 +317,16 @@ def main():
     data = zip_bytes(fileset)
     pfiles = plugin_files()
     pdata = zip_bytes(pfiles, prefix="")
+    skill_prefix = "skills/hack-kit/"
+    portable = {k[len(skill_prefix):]: v for k, v in pfiles.items() if k.startswith(skill_prefix)}
     if "--check" in sys.argv:
         on_disk = {str(p.relative_to(SKILL_DIR)): p.read_text(encoding="utf-8")
                    for p in SKILL_DIR.rglob("*") if p.is_file()} if SKILL_DIR.exists() else {}
         ok = on_disk == fileset and ZIP.exists() and zip_contents(ZIP.read_bytes()) == fileset
         ok = ok and PLUGIN_ZIP.exists() and zip_contents(PLUGIN_ZIP.read_bytes(), prefix="") == pfiles
+        on_disk_p = {p.relative_to(PORTABLE_DIR).as_posix(): p.read_text(encoding="utf-8")
+                     for p in PORTABLE_DIR.rglob("*") if p.is_file()} if PORTABLE_DIR.exists() else {}
+        ok = ok and on_disk_p == portable
         print("claude.ai skill and portable plugin are up to date" if ok
               else "claude.ai skill or portable plugin is OUT OF DATE: run python3 scripts/build_claude_ai.py")
         sys.exit(0 if ok else 1)
@@ -330,11 +337,19 @@ def main():
         dest = SKILL_DIR / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(text, encoding="utf-8")
+    for old in PORTABLE_DIR.rglob("*") if PORTABLE_DIR.exists() else []:
+        if old.is_file() and old.relative_to(PORTABLE_DIR).as_posix() not in portable:
+            old.unlink()
+    for rel, text in portable.items():
+        dest = PORTABLE_DIR / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(text, encoding="utf-8")
     ZIP.parent.mkdir(parents=True, exist_ok=True)
     ZIP.write_bytes(data)
     PLUGIN_ZIP.write_bytes(pdata)
     print(f"Wrote {len(fileset)} files to {SKILL_DIR.relative_to(ROOT)}/ and {ZIP.relative_to(ROOT)}; "
-          f"{len(pfiles)} files to {PLUGIN_ZIP.relative_to(ROOT)}")
+          f"{len(pfiles)} files to {PLUGIN_ZIP.relative_to(ROOT)}; {len(portable)} files to "
+          f"{PORTABLE_DIR.relative_to(ROOT)}/ (for npx)")
 
 
 if __name__ == "__main__":
