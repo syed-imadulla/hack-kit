@@ -37,6 +37,7 @@ Fill every section of `templates/core.md`, keeping the current version number:
 - **Mistakes check:** go through the "Mistakes to block" table in the skill. Fix anything that fails, or flag it.
 - **Assumption check:** if any "collapses" assumption is still open, warn: "You're locking on an untested belief: <assumption>." Suggest the experiment card from `/hack:validate`, or lock anyway with the risk logged.
 - **History check:** make sure IDEAS.md records the rejected ideas, and IMPROVE.md the rejected changes.
+- **Research check (if `RESEARCH.md` exists):** the locked problem should match one of its problem statements and cite its finding numbers. Run `python3 "<plugin>/scripts/research_check.py" .hackathon`; if it reports errors, fix them before locking. If research concluded that no new product is needed, say so before locking anything.
 
 ### 3. Confirm
 Show a 10-line summary, then ask (AskUserQuestion):

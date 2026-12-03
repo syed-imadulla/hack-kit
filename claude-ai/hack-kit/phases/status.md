@@ -18,7 +18,7 @@ Motto    <motto>
 ⬜ stress ⬜ improve ⬜ lock  ⬜ plan   ⬜ verify  ⬜ pitch     ⬜ ship
 
 Decision   <latest trial>: <PASS/REVISE/FAIL/INCONCLUSIVE> · NG <x> · G <y> · IE <z> · lowest rating: <item> <n>/10
-Assumptions <open> open · <validated> validated · <rejected> rejected · ⚠ <n> "collapses" still open
+Assumptions <open> open · <partly> partly supported · <validated> validated · <rejected> rejected · ⚠ <n> "collapses" still open
 Evidence   [V] <n> · [T] <n> · [AI] <n> · [?] <n>
 Time       idea freeze in <h:mm> · code freeze in <h:mm> · submission in <h:mm>
 Risks      <unapplied fixes> · <missing files> · <conflicts>
@@ -27,6 +27,7 @@ Next → /hack:<command> — <why, in one line>
 ```
 
 - If `PLAN.md` has a task table, add a line: `Tasks  <done>/<total> done · blocked: <ids> · critical path: <on track / late>`.
+- If `RESEARCH.md` exists, add a line: `Research  <n> field interviews (<segment>: <n>, …) · <n> findings · <n> integrity errors`, using `research_check.py`.
 
 Work out the times from the current time. Mark any overdue freeze **OVERDUE**.
 - Show skipped phases as ⏭ with their reason.

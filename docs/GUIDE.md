@@ -76,6 +76,39 @@ Write it down in `/hack:validate`. Three real conversations beat thirty AI guess
 
 ---
 
+## Research mode: discover the problem first
+
+Use `/hack:research` when there's no problem statement yet (an open theme, a startup idea, a project outside a hackathon), or when you need to understand real users before ideating.
+
+| Step | Command | You do | Hack Kit does |
+|---|---|---|---|
+| 1. Plan | `/hack:research` | Agree the objective and segments | Writes research questions, hypotheses, a consent script and a non-leading interview guide |
+| 2. Interview | `/hack:research --interview` (once per person) | Talk to people; paste your notes | Sorts them into quotes, past behaviour, observations, opinions and interpretations; asks you to confirm |
+| 3. Synthesise | `/hack:research --synthesise` (after 2+ interviews) | Check the patterns make sense | Findings citing participant IDs, contradictions, segment comparison, problem statements, "is a new product needed?" |
+| 4. Report | `/hack:research --report` | Share it with mentors | A one-minute summary with sample and limits |
+
+**How much is enough?** At a 24-hour hackathon, 3–5 short interviews in about an hour. Outside hackathons, 5 or more per segment. With 2 per segment you can compare, but every finding stays weak or moderate.
+
+**How strong is a finding?** Strong needs 3+ participants and what they actually *did*. Moderate needs 2+. One participant, or anything people *say they would do*, is always weak.
+
+### The 10 research-integrity rules
+1. Ten positive opinions don't validate a problem.
+2. "I would use it" isn't adoption evidence.
+3. One person's experience is never generalised to a segment.
+4. Quotes are never rewritten.
+5. Observations and interpretations stay separate.
+6. Contradictions are kept, never averaged away.
+7. An AI persona is a hypothesis, not research.
+8. Every summary states sample size, recruitment and who's missing.
+9. An assumption can be partly supported without being validated.
+10. Research may conclude that no product is needed.
+
+`scripts/research_check.py` checks most of these automatically, and `/hack:status` and `/hack:lock` run it.
+
+**Privacy:** participants get IDs (P001…), never names, phone numbers, account numbers or exact addresses. Don't store recordings in the project. Interview files stay out of the final PDF.
+
+---
+
 ## Evidence labels
 
 | Label | Means |
@@ -207,6 +240,9 @@ Everything is saved in `.hackathon/` in your project. Commit it so the whole tea
 ├── STATE.md        schema v2: phases, decisions (incl. rejected), locked items
 ├── BRIEF.md        rubric, limits, team, time
 ├── STATEMENTS.md   every statement decoded
+├── RESEARCH.md     🔬 research plan, findings, segments, problem statements (research mode)
+├── PARTICIPANTS.md participant IDs and segments, no names (research mode)
+├── interviews/     one record per participant (research mode; not in the PDF)
 ├── PICK.md         chosen problem + trial
 ├── USERS.md        stakeholder views, persona, motto
 ├── IDEAS.md        💡 directions explored, scores, rejected ideas

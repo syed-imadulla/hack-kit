@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PHASES = ["start", "decode", "pick", "users", "ideate", "validate", "compete", "stress",
           "improve", "lock", "plan", "verify", "pitch", "ship"]
-ANYTIME = ["assumptions", "court", "status", "help", "retro"]
+ANYTIME = ["assumptions", "court", "status", "help", "retro", "research"]
 STANDARD = ["## Before you start", "## Goal", "## Steps", "## Output", "## Finish"]
 
 failures = []
@@ -117,11 +117,27 @@ def check_jurors():
 
 def check_tally():
     print("Scripts and tests")
-    for name in ("test_tally.py", "test_profile.py", "test_plan_check.py", "test_merge.py", "test_retro.py"):
+    for name in ("test_tally.py", "test_profile.py", "test_plan_check.py", "test_merge.py", "test_retro.py",
+                 "test_research_check.py"):
         r = subprocess.run([sys.executable, str(ROOT / "tests" / name)], capture_output=True, text=True)
         ok(r.returncode == 0, f"tests/{name} passes")
         if r.returncode:
             print(r.stdout + r.stderr)
+    # Research mode (v1.5)
+    rs = read("commands/research.md")
+    ok(all(m in rs for m in ("--interview", "--synthesise", "--report")), "research command documents its 4 modes")
+    ok("never invents" in rs and "research_check.py" in rs, "research command forbids invented responses and runs the checker")
+    skill = read("skills/hack-kit/SKILL.md")
+    integ = skill.split("### Research integrity", 1)[-1].split("\n### ", 1)[0].split("\n## ", 1)[0]
+    ok(len(re.findall(r"^\d+\. ", integ, re.M)) == 10, "skill lists the 10 research-integrity rules")
+    ok(all((ROOT / "templates" / f"{t}.md").exists() for t in ("research", "participants", "interview")),
+       "research, participants and interview templates exist")
+    js_prompt = re.search(r'var PROMPT = (".*?");\n', read("docs/assets/app.js"), re.S)
+    ok(js_prompt and json.loads(js_prompt.group(1)) in read("claude-ai/PROMPT.md"),
+       "claude-ai/PROMPT.md matches the website's copy-paste prompt")
+    tmpl = read("templates/interview.md")
+    ok(all(f"## {h}" in tmpl for h in ("Quotes", "Past behaviour", "Observations", "Opinions and future intent", "Interpretations")),
+       "interview template keeps quotes, behaviour, observations, opinions and interpretations apart")
     prof = json.loads(read("skills/hack-kit/profiles.json"))
     ok(set(prof["event_types"]) == {"college", "sih", "ai-ml", "ideathon", "hardware", "corporate"}, "6 event types defined")
     ok(set(prof["lengths"]) == {"12h", "24h", "36h", "48h+"}, "4 event lengths defined")

@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.5.0 — 2026-12-03 · "Research first"
+Hack Kit can now help a team **discover** a real problem through field research before anyone proposes a solution, inside or outside a hackathon. Shaped by a review based on FLOVA's user research.
+
+### Added
+- **`/hack:research`**, with 4 modes:
+  - plan (objective with no product in it, research questions, segments, hypotheses, consent script, a non-leading interview guide, observation checklist);
+  - `--interview` (one record per participant from the team's notes, keeping quotes, past behaviour, observations, opinions and interpretations apart; the team confirms before it's saved; the AI never fills in responses);
+  - `--synthesise` (findings citing participant IDs, contradictions, segment comparison, problem statements, "is a new product needed?", and a handoff to USERS, ASSUMPTIONS and EVIDENCE);
+  - `--report` (a one-minute summary with sample and limits).
+- **Lean files:** `RESEARCH.md`, `PARTICIPANTS.md` (IDs only) and `interviews/P00n.md`, from 3 new templates. Findings feed the existing `USERS.md`, `ASSUMPTIONS.md` and `EVIDENCE.md`, so evidence isn't duplicated. Interview files stay out of the PDF.
+- **10 research-integrity rules** in the shared skill: intent isn't adoption, no generalising from one person, quotes never rewritten, contradictions kept, AI personas are hypotheses, sample and recruitment always disclosed, "partly supported" is a real status, and research may conclude no product is needed.
+- **`scripts/research_check.py`** enforces them in code. It flags:
+  - quotes not found word for word in the cited participant's interview;
+  - findings without participants, or citing unknown ones;
+  - strength above what the participants allow (strong needs 3+, moderate 2+);
+  - generalising from one participant;
+  - intent counted as evidence;
+  - problem statements that name a solution or overstate their evidence;
+  - a missing sample size or recruitment method;
+  - missing contradictions;
+  - personal data (phone, email, ID and account numbers);
+  - illustrative interviews used as evidence.
+
+  23 tests. `/hack:status`, `/hack:lock` and `lint_project.py` run it.
+- **Four test types** in `/hack:validate` experiment cards: problem discovery, concept, usability and behaviour. Only behaviour tests show adoption.
+- **"Partly supported"** status for assumptions. Interview-based assumptions need more than one participant to be validated.
+- New example: `examples/flova-research-illustrative`, a fully labelled made-up research project.
+
+### Changed
+- `/hack:users` builds personas from research findings and labels anything else `[AI] hypothesis`. `/hack:ideate` starts from research problem statements. `/hack:assumptions` seeds from research hypotheses. `/hack:start` suggests research when there are no problem statements.
+- Hack Court evidence packs carry research findings with their strength and participant count. Jurors may question research, but nothing they say is added to research files.
+- The portable package (ChatGPT, Codex, Antigravity) and the Claude app skill include research mode and the checker.
+- `claude-ai/PROMPT.md` was out of date (missing profiles, the starter path, retro and research). It is now synced with the website prompt, and `check.py` keeps the two matched.
+
 ## 1.4.0 — 2026-11-20 · "Anywhere"
 Hack Kit now runs in ChatGPT, Codex and Google Antigravity as well as Claude.
 

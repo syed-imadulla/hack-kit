@@ -5,7 +5,7 @@
 > **Phase 5 of 14** · Reads: `BRIEF.md`, `PICK.md`, `USERS.md` · Writes: `IDEAS.md`, `ASSUMPTIONS.md` · Next: `/hack:validate`
 
 ## Before you start
-Load the `hack-kit` skill rules. Read `.hackathon/STATE.md`, `BRIEF.md`, `PICK.md` and `USERS.md`. If `PICK.md` is missing, suggest `/hack:pick` first. On the starter path `USERS.md` doesn't exist yet: this command writes its short version (see "Starter path" below).
+Load the `hack-kit` skill rules. Read `.hackathon/STATE.md`, `BRIEF.md`, `PICK.md` and `USERS.md`, and if research mode was used, the problem statements, findings and contradictions in `RESEARCH.md`. Ideas then start from a research problem statement (cite it, e.g. "PS1"), not from the original theme. If research said no new product is needed, show that first and ask whether to continue. If `PICK.md` is missing and there's no `RESEARCH.md`, suggest `/hack:pick` first. On the starter path `USERS.md` doesn't exist yet: this command writes its short version (see "Starter path" below).
 
 
 Profile settings used: `ideate_directions`, `ideas_per_direction`, `constraint_removal`, scoring weights (from STATE.md → Profile; older projects use the Full/Quick table in the skill).

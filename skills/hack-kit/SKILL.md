@@ -30,6 +30,7 @@ In this file and in the commands, `<plugin>` means that root.
 | Event profiles | `<plugin>/skills/hack-kit/profiles.json` · `<plugin>/scripts/profile.py` |
 | Plan checker | `<plugin>/scripts/plan_check.py` |
 | Project linter | `<plugin>/scripts/lint_project.py` |
+| Research checker | `<plugin>/scripts/research_check.py` |
 | PDF compiler | `<plugin>/scripts/compile.py` |
 
 ---
@@ -63,6 +64,9 @@ In this file and in the commands, `<plugin>` means that root.
 | 12b | `/hack:verify --demo` | PLAN, CORE, the built product | `DEMO.md`, `court/demo-<n>/` | demo |
 | 13 | `/hack:pitch` | everything | `PITCH.md` | pitch |
 | 14 | `/hack:ship` | everything | `SUMMARY.md`, `FINAL.md/.html/.pdf` | summary |
+| any | `/hack:research` | BRIEF, STATEMENTS, PICK | `RESEARCH.md`, `PARTICIPANTS.md` | research, participants |
+| any | `/hack:research --interview` | RESEARCH, PARTICIPANTS | `interviews/P00n.md`, `PARTICIPANTS.md` | interview |
+| any | `/hack:research --synthesise` | RESEARCH, PARTICIPANTS, interviews | `RESEARCH.md`, then `USERS.md`, `ASSUMPTIONS.md`, `EVIDENCE.md` | research |
 | any | `/hack:assumptions` | ASSUMPTIONS, EVIDENCE | `ASSUMPTIONS.md` | assumptions |
 | any | `/hack:court <thing>` | as needed | `court/<case>/` | verdict |
 | any | `/hack:status`, `/hack:help` | STATE | — | — |
@@ -106,6 +110,21 @@ Rules:
 - A label only goes up (`[?]` → `[AI]` → `[T]`/`[V]`) when new evidence is added, and the log says what was added.
 - Never invent interviews, quotes, test results or juror votes.
 - In decks and form answers, drop the labels but keep only `[V]` and `[T]` claims as facts. Present `[AI]` items as estimates or targets.
+
+### Research integrity (v1.5)
+These apply to `/hack:research`, `/hack:validate`, `/hack:users` and anything else that uses interviews. `scripts/research_check.py` enforces the ones it can.
+1. Ten positive opinions don't validate a problem. What people **did** counts more than what they think.
+2. "I would use it" or "I'd pay for it" is not adoption evidence. Intent is always weak evidence.
+3. One participant's experience is never generalised to a whole segment ("all", "most", "never"…).
+4. Direct quotes are never rewritten. A quote appears word for word in the participant's interview file, or it's a paraphrase without quotation marks.
+5. Observations and interpretations stay separate, in separate sections.
+6. Contradictions are kept and named, never averaged away.
+7. An AI-generated persona is a hypothesis (`[AI]`), not user research. Personas from research cite participant IDs.
+8. Every research summary states the sample size, how participants were recruited, and who's missing.
+9. An assumption can be **partly supported** without being validated. Thin or mixed evidence stays partly supported.
+10. Research is allowed to conclude that the proposed product is unnecessary. Say so plainly when it does.
+
+Also: the AI never fills in what a participant said; interview records are written from the team's notes and confirmed by the team. Participant files use IDs, never names, phone numbers, account or ID numbers, or exact addresses. Simulated jurors may criticise research conclusions, but their words are never added to research files or counted as user evidence. Illustrative (made-up) interviews are labelled `Source: illustrative` and never count.
 
 ---
 
@@ -239,6 +258,7 @@ Warn the team **as soon as** you see one of these:
 - Label mocked parts as mocked, and never claim results that haven't been measured.
 - If research tools aren't available, say so and mark the claims `[?]` or `[AI]`.
 - Simulated jurors, experts and users are perspectives, not real people. Say so whenever their output is shown.
+- Interview findings always say how many participants they rest on ("3 of 5 riders"), never just "users say".
 
 ---
 

@@ -26,7 +26,10 @@ HACK KIT  ·  Think deeper. Challenge harder. Build smarter.
                      9 /hack:improve ↺
                     10 /hack:lock  🔒
 
- ANYTIME   /hack:assumptions · /hack:court <thing> ⚖️ · /hack:status · /hack:help · /hack:retro
+ ANYTIME   /hack:research 🔬 · /hack:assumptions · /hack:court <thing> ⚖️ · /hack:status ·
+           /hack:help · /hack:retro
+ RESEARCH  /hack:research → --interview → --synthesise → --report
+           (no problem statements yet, or you need real user discovery)
  FLAGS     --quick   faster: 7 jurors, fewer ideas, 1 improve round
            /hack:verify --demo   Demo Day Court on what you built
            /hack:pitch --drill   simulated judges, hard-question practice

@@ -5,7 +5,7 @@ Usage: python3 lint_project.py [.hackathon]
 
 Checks: STATE.md schema version · broken Markdown tables · unlabelled numbers in key files ·
 "collapses" assumptions still open · claims marked validated without [V]/[T] evidence ·
-DEMO.md mock disclosures that aren't true yet.
+DEMO.md mock disclosures that aren't true yet · research integrity errors (via research_check.py).
 Prints warnings; exit code 1 only if a file is unreadable or a table is broken.
 """
 import re
@@ -87,6 +87,14 @@ def main():
                 continue  # rubric weights, not claims
             if re.search(r"\b\d+(\.\d+)?\s?%", line) and not re.search(r"\[(V|T|AI|\?)\]|\(target\)|target|\]\(http", line, re.I):
                 warnings.append(f"{name}: number without a label or source: {line.strip()[:70]}")
+    if (folder / "RESEARCH.md").exists():
+        try:
+            from research_check import check as research_check
+            res = research_check(folder)
+            for e in res["errors"]:
+                warnings.append(f"Research integrity: {e}")
+        except ImportError:
+            pass
     for w in warnings:
         print(f"! {w}")
     print(f"{'OK' if not errors else str(errors) + ' error(s)'} · {len(warnings)} warning(s)")

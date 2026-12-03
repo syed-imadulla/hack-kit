@@ -130,3 +130,21 @@ A small project (24 h college event, team of 3 first-timers) was walked through 
 
 Not run: the pick trial itself (it's unchanged from the full path, which earlier test runs covered), and a real first-time team.
 
+---
+
+# v1.5 — research mode test run (illustrative)
+
+A FLOVA-style project ("how do people with irregular income manage money between payouts?") was walked through every mode. All 6 participants in 3 segments are made up and marked `illustrative`; see `examples/flova-research-illustrative`.
+
+| Step | Result |
+|---|---|
+| Plan | Objective with no product, 5 research questions, 3 segments, 3 hypotheses, consent script, guide with "don't ask" list |
+| Interviews | 6 records, with quotes, behaviour, observations, opinions and interpretations kept apart [V] |
+| **Sloppy first draft** (typical AI synthesis) | `research_check.py` found **11 errors**: a quote not in any interview, "strong" and "moderate" claims on illustrative data, "would use" counted as evidence, "always" from one participant, no contradictions section, a problem statement citing a missing finding and naming a solution ("AI finance assistant"), no sample size, no recruitment [V] |
+| Proper synthesis | 0 errors; 6 findings all weak, 3 contradictions kept, a segment comparison, 2 problem statements, and "a new product is not justified yet"; warnings that illustrative data isn't evidence [V] |
+| Handoff | Personas cite participant IDs; H3 ("people want an app") rejected by participants' own behaviour; lint, compile, retro and the portable package all handle the files [V] |
+
+**Fixed during the run:** the checker didn't catch problem statements that name a solution, or problem statements rated stronger than their findings, and one message was confusing ("one participant is weak" when two illustrative participants were cited). All fixed, with tests.
+
+**Not tested:** real field interviews, and a Hack Court trial that uses research findings as evidence.
+

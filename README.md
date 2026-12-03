@@ -7,10 +7,10 @@
 A Claude Code plugin that takes your hackathon team from *"here are the problem statements"* to a **tested idea, an MVP plan, a pitch and one final PDF**, and tells you honestly where the idea is weak before the judges do.
 
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757)](https://docs.claude.com/en/docs/claude-code/plugins)
-[![Version](https://img.shields.io/badge/version-1.4.0-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.5.0-blue)](CHANGELOG.md)
 [![Checks](https://github.com/syed-imadulla/hack-kit/actions/workflows/check.yml/badge.svg)](https://github.com/syed-imadulla/hack-kit/actions/workflows/check.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Commands](https://img.shields.io/badge/commands-19-orange)](#-commands)
+[![Commands](https://img.shields.io/badge/commands-20-orange)](#-commands)
 
 ### 🌐 [See it in action → syed-imadulla.github.io/hack-kit](https://syed-imadulla.github.io/hack-kit/)
 
@@ -113,6 +113,23 @@ Five commands, start to finish:
 
 It's the default for first-time teams. Nothing is dropped: the other phases run as short versions inside these commands, and `/hack:status --path full` opens all 14 phases anytime without losing work.
 
+### 🔬 No problem statement yet? Research first
+
+For open themes, startup ideas or any project outside a hackathon, `/hack:research` helps you **discover the problem before choosing a solution**:
+
+```
+/hack:research  →  --interview (once per person)  →  --synthesise  →  --report  →  /hack:ideate
+```
+
+| Mode | What it does |
+|---|---|
+| `/hack:research` | Objective (with no product in it), research questions, 2–3 segments, hypotheses, consent script, a non-leading interview guide |
+| `--interview` | Turns your notes into one record per participant (IDs only), keeping **quotes, past behaviour, observations, opinions and interpretations** apart. The AI never fills in what someone said |
+| `--synthesise` | Findings that cite participants, contradictions kept, segments compared on the same criteria, problem statements, and an honest **"is a new product needed?"** |
+| `--report` | A one-minute summary with sample size, recruitment and limits |
+
+`scripts/research_check.py` enforces the research-integrity rules in code. It catches quotes that don't match the interview word for word, "most people…" claims from one participant, "would use" counted as evidence, findings rated stronger than their participants allow, problem statements that name a solution, and personal data. In our test, it found **11 errors** in a typical AI-written first draft. See the [illustrative FLOVA-style example](examples/flova-research-illustrative).
+
 ---
 
 ## 🗺️ How it flows (full path)
@@ -174,6 +191,7 @@ flowchart LR
 ### Anytime
 | Command | What it does |
 |---|---|
+| `/hack:research` 🔬 | Discover the problem first: plan interviews, record what people actually said and did, compare segments, write evidence-backed problem statements |
 | `/hack:assumptions` | What you believe but haven't proven, ranked by a kill test |
 | `/hack:court <thing>` ⚖️ | Put anything on trial: an idea, a feature, a fix, a pitch |
 | `/hack:status` | Where you are, what's next, time to each freeze. `--merge`: combine teammates' work. `--path`: switch path |
@@ -237,6 +255,7 @@ Only `[V]` and `[T]` can prove an assumption. The AI never fills in interview re
 ├── STATE.md        where you are, every decision and what was rejected
 ├── BRIEF.md        rubric, limits, team, time
 ├── PICK.md         chosen problem + trial
+├── RESEARCH.md     🔬 findings, segments, problem statements (research mode)
 ├── IDEAS.md        directions explored, scores, rejected ideas
 ├── ASSUMPTIONS.md  what you're assuming, kill test, status
 ├── CORE.md         🔒 the locked idea (versioned)

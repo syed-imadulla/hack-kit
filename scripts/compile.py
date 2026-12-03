@@ -21,6 +21,8 @@ ORDER = [
     ("SUMMARY.md", "Executive summary"),
     ("BRIEF.md", "Brief and rubric"),
     ("STATEMENTS.md", "Problem statements decoded"),
+    ("RESEARCH.md", "Field research"),
+    ("PARTICIPANTS.md", "Research participants"),
     ("PICK.md", "Pick and trial"),
     ("USERS.md", "Users and stakeholders"),
     ("IDEAS.md", "Ideas explored"),

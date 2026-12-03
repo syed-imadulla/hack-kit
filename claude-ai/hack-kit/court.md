@@ -46,6 +46,8 @@ KEY ASSUMPTIONS: top 3 from ASSUMPTIONS.md, with labels
 ```
 Build it only from `.hackathon/` files and what the user said. Don't add facts, and keep every claim's label exactly as it is in the source file. The team's own plans, scope and build status are `[T]`, never `[V]`.
 
+**Research evidence (if `RESEARCH.md` exists):** add a line `RESEARCH: <n> field interviews (<segment>: <n>, …), recruited by <method>` and use findings only as written there, each with its strength and participant count ("F2, moderate, 2 of 4"). Never paste raw interview notes into the pack. Jurors may question the research and its conclusions, but a juror's persona is not a participant: nothing a juror says is ever added to `RESEARCH.md`, `PARTICIPANTS.md` or `interviews/`, or counted as user evidence.
+
 ## Step 2 — Domain seats
 Look up the domain in BRIEF.md or STATEMENTS.md. If it matches a key in `domain_seats.domains` (healthcare, agriculture, education, finance, civic, climate), swap the three seats listed in `domain_seats.replaces` for that domain's three jurors. The first domain juror takes the quick-mode seat. If the domain isn't listed, or is unclear, keep the universal jurors and say so in the verdict.
 

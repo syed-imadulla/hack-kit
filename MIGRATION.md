@@ -68,3 +68,11 @@ Nothing breaks. Existing projects keep the full path, and a STATE.md profile wit
 - To try the starter path on an existing project: `/hack:status --path starter`. Phases you've already run stay done.
 - To regenerate the profile by hand: `python3 <plugin>/scripts/profile.py ... --path starter`.
 
+---
+
+# Moving to v1.5 (research mode)
+
+Nothing breaks. Research mode is optional and only creates files when you use it.
+- Existing `ASSUMPTIONS.md` files keep working; "partly supported" is a new status you can start using.
+- To add research to an existing project: run `/hack:research`. If you already talked to people, record each conversation with `/hack:research --interview`, then `--synthesise`.
+

@@ -10,7 +10,7 @@ argument-hint: "[add <assumption>] [--quick]"
 Arguments: $ARGUMENTS
 
 ## Before you start
-Load the `hack-kit` skill rules. Read `.hackathon/STATE.md`, `ASSUMPTIONS.md` and `EVIDENCE.md`. If `ASSUMPTIONS.md` doesn't exist, create it from `templates/assumptions.md` and seed it from `USERS.md`, `IDEAS.md`, `STRESS.md`, `CORE.md` and any trial verdicts that exist.
+Load the `hack-kit` skill rules. Read `.hackathon/STATE.md`, `ASSUMPTIONS.md` and `EVIDENCE.md`. If `ASSUMPTIONS.md` doesn't exist, create it from `templates/assumptions.md` and seed it from `USERS.md`, `IDEAS.md`, `STRESS.md`, `CORE.md`, the hypotheses in `RESEARCH.md` (if research mode was used) and any trial verdicts that exist.
 
 ## Goal
 Teams build on beliefs nobody has tested: "farmers have smartphones", "nurses will use it", "the API is free". This command makes those beliefs visible and ranks which to test first.
@@ -31,13 +31,14 @@ Teams build on beliefs nobody has tested: "farmers have smartphones", "nurses wi
 | **Kill test** | "If this is false, does the idea collapse?" → **collapses** / weakens / minor |
 | How to test | the fastest real check (talk to 3 people, try it on a keypad phone, call the API, read the rule) |
 | Pass if / fail if | a clear rule |
-| Status | open / testing / validated / rejected |
+| Status | open / testing / partly supported / validated / rejected |
 
 ### 3. Rank
 Order by kill test first (collapses → weakens → minor), then importance, then lowest confidence. The top 3 open ones are the **test-first list**. Quick mode: rate and rank only the top 5.
 
 ### 4. Status rules (strict)
-- **Validated** only when the evidence is `[V]` or `[T]`, and the team has typed real observations or a source has been opened.
+- **Validated** only when the evidence is `[V]` or `[T]`, and the team has typed real observations or a source has been opened. If it rests on interviews, it needs more than one participant and past behaviour, not intent; cite the participant IDs or research finding numbers.
+- **Partly supported** when there is some `[V]`/`[T]` evidence but it's thin (one participant, one segment) or mixed (contradictions). Most interview-based assumptions start here.
 - **Rejected** when the evidence contradicts it. Then flag every file that depends on it (IDEAS, CORE, PLAN) and suggest `/hack:improve`.
 - The AI can never mark something validated on its own reasoning.
 

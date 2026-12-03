@@ -5,7 +5,7 @@
 > **Phase 4 of 14** · Reads: `BRIEF.md`, `PICK.md` · Writes: `USERS.md`, `ASSUMPTIONS.md` · Next: `/hack:ideate`
 
 ## Before you start
-Load the `hack-kit` skill rules. Read `.hackathon/STATE.md`, `BRIEF.md`, `STATEMENTS.md` and `PICK.md`.
+Load the `hack-kit` skill rules. If `RESEARCH.md` exists, read its findings, segments and problem statements first: personas must come from them. Read `.hackathon/STATE.md`, `BRIEF.md`, `STATEMENTS.md` and `PICK.md`.
 
 
 Profile settings used: `questions_per_command`, `explain_steps` (from STATE.md → Profile; older projects use the Full/Quick table in the skill).
@@ -40,6 +40,12 @@ Use AskUserQuestion:
 
 ### 4. Pick the motto
 Ask (AskUserQuestion) which motto to use, or let the team type their own.
+
+## If research mode was used
+- Build each stakeholder card and persona from `RESEARCH.md` findings, and cite the participant IDs behind each line ("P002, P004").
+- Anything not backed by a participant is a guess: label it `[AI] hypothesis` and add it to `ASSUMPTIONS.md`.
+- Keep contradictions visible: if two participants in a segment behave differently, show both, or make two cards.
+- Without research, every persona is a hypothesis `[AI]` until someone talks to real users. Say so in the summary line.
 
 ## Output
 - `.hackathon/USERS.md` from `templates/users.md`.

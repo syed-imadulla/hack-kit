@@ -21,7 +21,8 @@ SKILL_DIR = ROOT / "claude-ai" / "hack-kit"
 OUT = SKILL_DIR / "SKILL.md"
 ZIP = ROOT / "docs" / "downloads" / "hack-kit-skill.zip"
 PLUGIN_ZIP = ROOT / "docs" / "downloads" / "hack-kit-plugin.zip"  # ChatGPT, Codex, Antigravity
-PORTABLE_SCRIPTS = ["profile.py", "tally.py", "plan_check.py", "compile.py", "lint_project.py", "merge.py", "retro.py"]
+PORTABLE_SCRIPTS = ["profile.py", "tally.py", "plan_check.py", "compile.py", "lint_project.py", "merge.py", "retro.py",
+                    "research_check.py"]
 FIXED_TIME = (2026, 1, 1, 0, 0, 0)  # stable zip timestamps so --check is reproducible
 
 

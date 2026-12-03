@@ -5,7 +5,7 @@
 > **Phase 6 of 14** · Reads: `IDEAS.md`, `USERS.md`, `ASSUMPTIONS.md` · Writes: `EVIDENCE.md`, `ASSUMPTIONS.md` · Next: `/hack:compete`
 
 ## Before you start
-Load the `hack-kit` skill rules. Read `.hackathon/STATE.md`, `BRIEF.md`, `IDEAS.md`, `USERS.md` and `ASSUMPTIONS.md`.
+Load the `hack-kit` skill rules (including **Research integrity**). Read `.hackathon/STATE.md`, `BRIEF.md`, `IDEAS.md`, `USERS.md` and `ASSUMPTIONS.md`, and the summary and findings of `RESEARCH.md` if research mode was used.
 
 
 Profile settings used: `validate_experiments`, `sources_to_open` (from STATE.md → Profile; older projects use the Full/Quick table in the skill).
@@ -35,14 +35,25 @@ Take the test-first list from `ASSUMPTIONS.md`. Write up to 3 cards (1 in quick 
 
 ```
 EXPERIMENT <n>: <assumption #>
+Test type:    problem discovery · concept test · usability test · behaviour test
 Hypothesis:   <what we believe>
 Who:          <which users, how many — e.g. 3 elderly patients at the venue>
 Procedure:    <exact steps, under 30 minutes>
 Pass if:      <clear rule>
 Fail if:      <clear rule>
 Observations: (team fills this in — never the AI)
-Conclusion:   (after observations: validated / rejected / unclear)
+Conclusion:   (after observations: validated / partly supported / rejected / unclear)
 ```
+
+Pick the right **test type**, because each proves something different:
+| Test type | Proves | Doesn't prove |
+|---|---|---|
+| Problem discovery | The problem happens, how often, what it costs | That people want your solution |
+| Concept test | People understand the idea and react to it | That they'll use it (reactions are opinions) |
+| Usability test | People can complete the task with your prototype | That they need it |
+| Behaviour test | People actually do it: sign up, come back, pay, switch | Much about why |
+
+Only a behaviour test is evidence of adoption. Don't mix types in one experiment.
 
 ### 4. Venue interview script (5 minutes, Mom-Test style)
 Ask about people's past behaviour, not their opinion of the idea:
@@ -54,9 +65,11 @@ Ask about people's past behaviour, not their opinion of the idea:
 
 Note the difference between what people **say** they'd do and what they've actually **done**. Only past behaviour counts as strong evidence.
 
+If the team needs deeper discovery than 5 minutes per person (several segments, a problem they don't understand yet), use `/hack:research` instead: it plans the interviews, keeps one record per participant and checks the synthesis.
+
 ### 5. Real results
 Ask (AskUserQuestion) whether they've talked to anyone or run an experiment yet:
-- **Add results now** → fill in the observations (labelled `[T]`), write conclusions, and update the assumption statuses in `ASSUMPTIONS.md`.
+- **Add results now** → fill in the observations (labelled `[T]`), write conclusions, and update the assumption statuses in `ASSUMPTIONS.md`. Interviews go through `/hack:research --interview`, so each participant gets an ID and a record with quotes, behaviour, observations and opinions kept apart. Say how many people a result rests on ("2 of 3"). One person's result is **partly supported** at most.
 - **Going to test now** → tell them to run `/hack:validate` again afterwards.
 - **Nobody available** → record it as a risk, and keep the assumptions open.
 

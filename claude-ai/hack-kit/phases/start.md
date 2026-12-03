@@ -67,4 +67,4 @@ Show the table in one screen and ask: **"Use this plan?"** (Yes · Change someth
 ## Finish
 Give a 5-line summary: event and profile, top 3 rubric items, deliverables, time left, target time to lock the idea.
 On the starter path, add one line: "Your 5 commands: start ✓ → pick → ideate → plan → pitch."
-**Next → `/hack:decode`** (full path) or **`/hack:pick`** (starter path: it decodes the statements first). Paste the problem statements when they're out.
+**Next → `/hack:decode`** (full path) or **`/hack:pick`** (starter path: it decodes the statements first). Paste the problem statements when they're out. If there are no problem statements (an open theme or a project outside a hackathon), or the team wants to understand real users first: **`/hack:research`**.

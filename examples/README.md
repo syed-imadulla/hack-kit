@@ -6,6 +6,12 @@ This directory contains real-world and reference examples created using the [Hac
 
 ## Available Examples
 
+### 0. [FLOVA-style research (illustrative)](flova-research-illustrative/README.md)
+- **Mode**: `/hack:research` (research first, no hackathon)
+- **Question**: how do people with irregular income manage money between payouts?
+- **Shows**: a research plan, 6 interview records in 3 segments (quotes, behaviour, observations, opinions and interpretations kept apart), findings citing participant IDs, contradictions, a segment comparison, problem statements, and the answer "a new product is not justified yet".
+- **Honesty**: every participant is made up and marked `illustrative`, so `research_check.py` keeps every finding weak and flags it as not evidence.
+
 ### 1. [PDS Anna-Mitra](pds-anna-mitra/README.md)
 - **Track**: Public Distribution & Food Security (Civic & Public Service)
 - **Profile**: Civic Profile · 24-hour hackathon · Full mode (all 14 phases)

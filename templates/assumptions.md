@@ -12,7 +12,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 
 - Kill test: **collapses** (the idea fails if this is false) · weakens · minor.
-- Status: open · testing · validated (needs `[V]` or `[T]`) · rejected.
+- Status: open · testing · partly supported (some `[V]`/`[T]` evidence, but thin or mixed) · validated (needs `[V]` or `[T]`, and from more than one participant when it rests on interviews) · rejected.
 - Source: where it came from (users, ideate, stress, court <case>, team).
 
 ## Status history
